@@ -9,6 +9,7 @@ import { collegeSeoulLesson } from './lessons/college-seoul.js';
 import { collegeJapanLesson } from './lessons/college-japan.js';
 import { collegeChinaLesson } from './lessons/college-china.js';
 import { collegeNorthernCaliforniaLesson } from './lessons/college-northern-california.js';
+import { collegeHollywoodSiliconLesson } from './lessons/college-hollywood-silicon.js';
 import { enhanceGlobalPerspectives } from './lessons/gp-enhancements.js';
 import { redesignGeography } from './lessons/geography-redesign.js';
 import { styleGeographyAssessment } from './lessons/geography-concept-flow.js';
@@ -18,6 +19,7 @@ import { workbookTrialLessons } from './lessons/gp-workbook-trial.js';
 import { researchFollowOnLessons } from './lessons/gp-research-follow-on.js';
 import { grade8AnalysisLessons } from './lessons/gp-workbook-analysis-8.js';
 import { sevenAAnalysisLessons } from './lessons/gp-workbook-analysis-7a.js';
+import { createChristmasAnalysisLessons } from './lessons/gp-workbook-christmas-analysis-4.js';
 import { sevenBAnalysisLessons } from './lessons/gp-workbook-analysis-7b.js';
 import { workbookResearch2Lessons } from './lessons/gp-workbook-research-2.js';
 import { sevenAResearch2Lessons } from './lessons/gp-workbook-research-2-7a.js';
@@ -136,7 +138,7 @@ export const lesson = {
     ]
 };
 
-export const lessons = [...[lesson, practiceLesson, ...gpLessons, ...grade7Lessons, ...grade7BLessons].map(redesignGeography).map(styleGeographyAssessment).map(strengthenPacing).map(illustrateExamples).map(supportEnglish), ...workbookTrialLessons, ...researchFollowOnLessons, ...workbookResearch2Lessons, ...sevenBAnalysisLessons, ...sevenAAnalysisLessons, ...grade8AnalysisLessons, ...sevenAResearch2Lessons, sevenACreditLesson, ...grade8Research2Lessons,...english7BLessons].map(addExtraTime).map(enhanceGlobalPerspectives);
+export const lessons = [...[lesson, practiceLesson, ...gpLessons, ...grade7Lessons, ...grade7BLessons].map(redesignGeography).map(styleGeographyAssessment).map(strengthenPacing).map(illustrateExamples).map(supportEnglish), ...workbookTrialLessons, ...researchFollowOnLessons, ...workbookResearch2Lessons, ...sevenBAnalysisLessons, ...createChristmasAnalysisLessons({classId:'7b',label:'7B',bookNumber:7,grade:7}), ...sevenAAnalysisLessons, ...grade8AnalysisLessons, ...sevenAResearch2Lessons, sevenACreditLesson, ...grade8Research2Lessons,...english7BLessons].map(addExtraTime).map(enhanceGlobalPerspectives);
 lessons.push(ictWelcomeLesson);
 lessons.push(vikingReligionLesson);
 lessons.push(paddingtonGeographyLesson, welcomeGeographyLesson, geographyKitLesson);
@@ -149,6 +151,7 @@ lessons.push(collegeSeoulLesson);
 lessons.push(collegeJapanLesson);
 lessons.push(collegeChinaLesson);
 lessons.push(collegeNorthernCaliforniaLesson);
+lessons.push(collegeHollywoodSiliconLesson);
 // The lesson picker groups the existing Year 7 geography library in Q1.
 for (const item of lessons) {
     if (item.catalog?.subjectId === 'geography' && ![welcomeGeographyLesson.id, geographyKitLesson.id].includes(item.id) && item.catalog.grades.includes(7)) item.catalog.quarter = 'Q1';
