@@ -243,6 +243,7 @@ function renderPlayer() {
     }
     if (frame.worksheetLink && lesson.worksheet) copy.append(element('a', {href:lesson.worksheet,target:'_blank',rel:'noopener',className:'exam-link'}, ['Open printable Your Turn worksheet ↗']));
     if (frame.worksheetLink && lesson.worksheetTranslations) for (const [label, href] of lesson.worksheetTranslations) copy.append(element('a', {href,target:'_blank',rel:'noopener',className:'exam-link'}, [label+' worksheet ↗']));
+    for (const { label, href } of frame.resourceLinks || []) copy.append(element('a', { href, target: '_blank', rel: 'noopener', className: 'exam-link' }, [label + ' ↗']));
     if (frame.printExam) copy.append(examLink('Open printable student paper', false));
     if (lesson.vocabulary) markVocabulary(copy,lesson.vocabulary);
     const content = element('section', { className: 'teaching-content' + (graphic || scene ? ' illustrated' : '') + (scene ? ' scene-layout' : '') + (frame.visual || answerPanel ? ' split' : '') + (lesson.summary ? ' practice-content' : '') + (lesson.gp ? ' gp-content' : '') + (lesson.geoRedesign ? ' geo-workshop' : '') + (lesson.teacherLed ? ' teacher-led-geography' : '') + (frame.type === 'question' ? ' quiz' : ''), 'aria-labelledby': 'student-title' }, [copy]);
@@ -460,7 +461,7 @@ function showPicker(focusSelector) {
             element('h3', {}, ['3 · Lesson']),
             ...(['7a','7b'].includes(picker.classId) && ['geography','global-perspectives'].includes(picker.subjectId) ? [button(getClass(picker.classId).label+' weekly plan · '+(picker.subjectId === 'geography' ? (picker.classId==='7a'?'1':'2')+' Geography lesson(s)/week' : (picker.classId==='7a'?'2':'3')+' GP lessons/week'), 'g7-plan', 'plan-link')] : []),
             ...(picker.classId==='7b' && picker.subjectId==='english'?[element('p',{className:'panel-hint'},['7B · Two 40-minute lessons per week · Start with Week 1 below. Tap underlined vocabulary for Simplified Chinese and pinyin.'])]:[]),
-            ...(['8','7a','7b'].includes(picker.classId) && ['geography','global-perspectives','global-perspectives-books'].includes(picker.subjectId) ? [element('div', { className: 'picker-options quarter-options', 'aria-label': 'Lesson quarter' }, schoolCalendar.quarters.map(function(q) { return button(q.id, 'lesson-quarter', planQuarter === q.id ? 'selected' : '', { 'data-quarter': q.id, 'aria-pressed': String(planQuarter === q.id) }); }))] : []),
+            ...((['8','7a','7b'].includes(picker.classId) && ['geography','global-perspectives','global-perspectives-books'].includes(picker.subjectId) || picker.classId === '7b' && picker.subjectId === 'ict') ? [element('div', { className: 'picker-options quarter-options', 'aria-label': 'Lesson quarter' }, schoolCalendar.quarters.map(function(q) { return button(q.id, 'lesson-quarter', planQuarter === q.id ? 'selected' : '', { 'data-quarter': q.id, 'aria-pressed': String(planQuarter === q.id) }); }))] : []),
             ...(picker.classId === '8' && picker.subjectId === 'global-perspectives' ? [button('2026–2027 year plan & calendar · 43 playable lessons and assessments', 'year-plan', 'plan-link')] : []),
             ...storage.unassigned().map(function(value) { return button('Resume earlier unassigned lesson: ' + getLesson(value.lessonId).title, 'resume-earlier', 'subtle', { 'data-lesson': value.lessonId }); }),
             ...(!ready ? [element('p', { className: 'empty-curriculum' }, ['Choose a class and subject to see lessons.'])] : [
@@ -773,7 +774,9 @@ function handleAction(event) {
     else if (action === 'select-class' && dialogKind === 'picker') {
         if (picker.classId !== target.dataset.id) { picker.classId = target.dataset.id; picker.subjectId = null; picker.lessonId = null; } showPicker('[data-action="select-class"][data-id="' + picker.classId + '"]');
     } else if (action === 'select-subject' && dialogKind === 'picker') {
-        picker.subjectId = target.dataset.id; showPicker('[data-action="select-subject"][data-id="' + picker.subjectId + '"]');
+        picker.subjectId = target.dataset.id;
+        if (picker.classId === '7b' && picker.subjectId === 'ict') planQuarter = 'Q2';
+        showPicker('[data-action="select-subject"][data-id="' + picker.subjectId + '"]');
     } else if (action === 'select-lesson' && dialogKind === 'picker') {
         picker.lessonId = target.dataset.lesson; showPicker('[data-lesson="' + picker.lessonId + '"]');
     } else if (action === 'picker-start' || action === 'picker-resume') startSelection(action === 'picker-resume');

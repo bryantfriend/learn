@@ -10,7 +10,7 @@ export const classes = [
 ];
 export const subjects = [
     { id: 'college-english', label: 'College English', grades: [7, 8, 'college'], activeClasses: ['college'] },
-    { id: 'ict', label: 'ICT', grades: [9] },
+    { id: 'ict', label: 'ICT', grades: [7, 9], classes: ['7b', '9'] },
     { id: 'ielts', label: 'IELTS Preparation', grades: [7], classes: ['7a', '7b'] },
     { id: 'religion', label: 'Religion · Substitute lessons', grades: [7, 8, 'substitution'], activeClasses: ['substitution'] },
     { id: 'geography', label: 'Geography', grades: [7] },

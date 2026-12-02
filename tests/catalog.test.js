@@ -11,8 +11,14 @@ function session(classId = '7a', subjectId = 'geography') {
 }
 function backing() { const values=new Map(); return {getItem:key=>values.get(key)||null,setItem:(key,value)=>values.set(key,value),removeItem:key=>values.delete(key)}; }
 test('class/subject combinations expose starters; future lessons filter by grade and subject',()=>{
- assert.equal(classes.flatMap(c=>subjectsFor(c.id)).length,12);
- for (const id of ['7a','7b']) assert.deepEqual(subjectsFor(id).map(s=>s.id), ['ielts','geography','global-perspectives-books','english']);
+ assert.equal(classes.flatMap(c=>subjectsFor(c.id)).length,13);
+ assert.deepEqual(subjectsFor('7a').map(s=>s.id), ['ielts','geography','global-perspectives-books','english']);
+ assert.deepEqual(subjectsFor('7b').map(s=>s.id), ['ict','ielts','geography','global-perspectives-books','english']);
+ const ictHistory = lessonsFor('7b','ict').find(item => item.id === 'ict-7b-computer-history');
+ assert.equal(ictHistory.catalog.quarter,'Q2');
+ assert.equal(ictHistory.durationMinutes,40);
+ assert.equal(ictHistory.stages.reduce((minutes, stage) => minutes + stage.durationMinutes, 0),40);
+ assert.ok(!lessonsFor('9','ict').includes(ictHistory));
  assert.deepEqual(subjectsFor('8').map(s=>s.id),['global-perspectives-books']);
  assert.deepEqual(lessonsFor('8','geography'),[]);
  assert.deepEqual(subjectsFor(null), []);
