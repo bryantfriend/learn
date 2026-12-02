@@ -1,4 +1,4 @@
-import { ictHistoryLesson } from './lessons/ict-7b-computer-history.js';
+import { ictHistoryLessons } from './lessons/ict-7b-computer-history.js';
 import { ictWelcomeLesson } from './lessons/ict-9-welcome.js';
 import { vikingReligionLesson } from './lessons/viking-religion.js';
 import { ieltsLessons } from './lessons/ielts.js';
@@ -141,7 +141,7 @@ export const lesson = {
 };
 
 export const lessons = [...[lesson, practiceLesson, ...gpLessons, ...grade7Lessons, ...grade7BLessons].map(redesignGeography).map(styleGeographyAssessment).map(strengthenPacing).map(illustrateExamples).map(supportEnglish), ...workbookTrialLessons, ...researchFollowOnLessons, ...workbookResearch2Lessons, ...sevenBAnalysisLessons, ...createChristmasAnalysisLessons({classId:'7b',label:'7B',bookNumber:7,grade:7}), ...sevenAAnalysisLessons, ...grade8AnalysisLessons, ...sevenAResearch2Lessons, sevenACreditLesson, ...grade8Research2Lessons,...english7BLessons].map(addExtraTime).map(enhanceGlobalPerspectives);
-lessons.push(ictWelcomeLesson, ictHistoryLesson);
+lessons.push(ictWelcomeLesson, ...ictHistoryLessons);
 lessons.push(vikingReligionLesson);
 lessons.push(paddingtonGeographyLesson, welcomeGeographyLesson, geographyKitLesson, geographyEnquiryLesson);
 lessons.push(...ieltsLessons);
@@ -172,6 +172,7 @@ export function questionOptions(frame) {
         { id: 'B', label: 'Inference: a possible explanation.' }
     ];
 }
+
 
 
 
