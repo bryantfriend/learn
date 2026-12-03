@@ -22,6 +22,7 @@ import { researchFollowOnLessons } from './lessons/gp-research-follow-on.js';
 import { grade8AnalysisLessons } from './lessons/gp-workbook-analysis-8.js';
 import { sevenAAnalysisLessons } from './lessons/gp-workbook-analysis-7a.js';
 import { createChristmasAnalysisLessons } from './lessons/gp-workbook-christmas-analysis-4.js';
+import { sevenBNationalPerspectiveLesson } from './lessons/gp-workbook-analysis-5-7b.js';
 import { sevenBAnalysisLessons } from './lessons/gp-workbook-analysis-7b.js';
 import { workbookResearch2Lessons } from './lessons/gp-workbook-research-2.js';
 import { sevenAResearch2Lessons } from './lessons/gp-workbook-research-2-7a.js';
@@ -141,7 +142,7 @@ export const lesson = {
     ]
 };
 
-export const lessons = [...[lesson, practiceLesson, ...gpLessons, ...grade7Lessons, ...grade7BLessons].map(redesignGeography).map(styleGeographyAssessment).map(strengthenPacing).map(illustrateExamples).map(supportEnglish), ...workbookTrialLessons, ...researchFollowOnLessons, ...workbookResearch2Lessons, ...sevenBAnalysisLessons, ...createChristmasAnalysisLessons({classId:'7b',label:'7B',bookNumber:7,grade:7}), ...sevenAAnalysisLessons, ...grade8AnalysisLessons, ...sevenAResearch2Lessons, sevenACreditLesson, ...grade8Research2Lessons,...english7BLessons].map(addExtraTime).map(enhanceGlobalPerspectives);
+export const lessons = [...[lesson, practiceLesson, ...gpLessons, ...grade7Lessons, ...grade7BLessons].map(redesignGeography).map(styleGeographyAssessment).map(strengthenPacing).map(illustrateExamples).map(supportEnglish), ...workbookTrialLessons, ...researchFollowOnLessons, ...workbookResearch2Lessons, ...sevenBAnalysisLessons, sevenBNationalPerspectiveLesson, ...createChristmasAnalysisLessons({classId:'7b',label:'7B',bookNumber:7,grade:7}), ...sevenAAnalysisLessons, ...grade8AnalysisLessons, ...sevenAResearch2Lessons, sevenACreditLesson, ...grade8Research2Lessons,...english7BLessons].map(addExtraTime).map(enhanceGlobalPerspectives);
 lessons.push(ictWelcomeLesson, ...ictHistoryLessons);
 lessons.push(vikingReligionLesson);
 lessons.push(paddingtonGeographyLesson, welcomeGeographyLesson, geographyKitLesson, geographyEnquiryLesson);
