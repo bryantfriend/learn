@@ -12,6 +12,7 @@ import { collegeChinaLesson } from './lessons/college-china.js';
 import { collegeNorthernCaliforniaLesson } from './lessons/college-northern-california.js';
 import { collegeHollywoodSiliconLesson } from './lessons/college-hollywood-silicon.js';
 import { collegeBahamasLesson } from './lessons/college-bahamas.js';
+import { collegeCheyenneLesson } from './lessons/college-cheyenne.js';
 import { enhanceGlobalPerspectives } from './lessons/gp-enhancements.js';
 import { redesignGeography } from './lessons/geography-redesign.js';
 import { styleGeographyAssessment } from './lessons/geography-concept-flow.js';
@@ -157,6 +158,7 @@ lessons.push(collegeChinaLesson);
 lessons.push(collegeNorthernCaliforniaLesson);
 lessons.push(collegeHollywoodSiliconLesson);
 lessons.push(collegeBahamasLesson);
+lessons.push(collegeCheyenneLesson);
 // The lesson picker groups the existing Year 7 geography library in Q1.
 for (const item of lessons) {
     if (item.catalog?.subjectId === 'geography' && ![welcomeGeographyLesson.id, geographyKitLesson.id, geographyEnquiryLesson.id].includes(item.id) && item.catalog.grades.includes(7)) item.catalog.quarter = 'Q1';
