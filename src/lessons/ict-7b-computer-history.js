@@ -1,187 +1,149 @@
-const ict = 'https://bryantfriend.github.io/ICT/';
-const firstLesson = ict + 'q2/7b/lesson-1/';
+const scratchEditor = 'https://scratch.mit.edu/projects/editor/';
 const frame = (title, mode, lines, extra = {}) => ({ title, mode, lines, ...extra });
 const stage = (id, title, start, end, notes, frames) => ({
   id, title, durationMinutes: end - start, timeRange: `${start}–${end} min`, notes, frames
 });
+const editorLink = { label: 'Open Scratch editor', href: scratchEditor };
+const save = 'Save your .sb3 file: File → Save to your computer.';
+const picture = (n, alt, caption) => ({
+  illustration: { image: `ict-scratch/${n}.jpg`, alt, caption }
+});
 
-export const ictHistoryLesson = {
-  id: 'ict-7b-computer-history',
-  title: 'History of Computers 1 · Vacuum Tubes',
-  eyebrow: '7B · ICT · Q2 · Lesson 1 of 5',
-  durationMinutes: 40,
-  classroomOnly: true,
-  catalog: { subjectId: 'ict', grades: [7], classes: ['7b'], quarter: 'Q2', unit: 'Computer history', order: 1 },
-  openingScript: 'Today you will find out how a vacuum tube acts as a switch and why the engineers who ran ENIAC needed spare tubes and cooling.',
-  stages: [
-    stage('starter', 'Spot the early computer', 0, 5,
-      'Project the ENIAC illustration. Give students 30 seconds to notice details, then one minute to compare observations. Use the person for scale. ENIAC was publicly introduced in 1946. The image is an AI-generated classroom illustration.',
-      [
-        frame('Could this computer fit on your desk?', 'pair', ['Use the person in the picture to judge its size.', 'Tell a partner one thing you see.'], {
-          timerSeconds: 60,
-          illustration: { image: 'ict-history-eniac.jpg', alt: 'A person beside tall early-computer cabinets', caption: 'Illustration of an ENIAC-era computer room' }
-        })
-      ]),
-    stage('teach', 'Explain vacuum-tube switching', 5, 15,
-      'Use a light switch to introduce two states. In a vacuum tube, a heated cathode supplies electrons and a control grid can allow or block current to the plate. Use the last few minutes to connect the number of tubes to cabinet space, electricity, heat and maintenance.',
-      [
-        frame('A switch inside a glass tube', 'listen', ['The heated cathode releases electrons.', 'The control grid can allow or block the flow.'], {
-          illustration: { image: 'ict-history-tube.jpg', alt: 'Glass vacuum tubes glowing orange', caption: 'Illustration of glowing vacuum tubes' },
-          resourceLinks: [{ label: 'Open the vacuum tubes Smart Board lesson', href: firstLesson + 'board.html' }]
-        }),
-        frame('Why did engineers need spares?', 'pair', ['Imagine thousands of tubes working at once.', 'What happens if a tube fails or the cabinets get too hot?']),
-        frame('Two states carry information', 'think', ['If current flows, call it 1. If the grid blocks it, call it 0.', 'Show 0 or 1 with your fingers as the teacher calls out “blocked” or “flowing”.'])
-      ]),
-    stage('demo', 'Model the lab controls', 15, 21,
-      'Allow one minute to open the games on the projector. Model the repair game for about three minutes, then point out the 0 and 1 controls for two minutes. Ask students to predict what happens before you tap. The games are simplified models. Real overheating does not cause a scripted failure at 100%.',
-      [
-        frame('Watch one repair', 'listen', ['Tap a flashing red tube.', 'Tap Fan when the heat rises.'], {
-          resourceLinks: [{ label: 'Demo ENIAC Emergency Repair', href: firstLesson + 'lab.html#repair' }]
-        }),
-        frame('Try the switch', 'think', ['0 blocks the signal. 1 lets it through.', 'Which button matches the incoming bit?'], {
-          resourceLinks: [{ label: 'Demo Inside the Vacuum Tube', href: firstLesson + 'lab.html#tube' }]
-        })
-      ]),
-    stage('lab', 'Play and explain', 21, 36,
-      'Allow two minutes for devices and the link, eight minutes for ENIAC and Inside the Vacuum Tube, and five minutes for a replay or a stretch game. Ask students to explain one thing they changed and why it helped. Computer Tycoon reinforces power and cooling trade-offs. Logic Lab extends the switch idea to gates. If a device cannot load the games, pair the student with someone and rotate controls.',
-      [
-        frame('First play ENIAC and Vacuum Tube', 'think', ['Repair 12 tubes. Keep the heat below 100%.', 'Match 12 incoming bits with 0 or 1.'], {
-          timerSeconds: 600,
-          resourceLinks: [{ label: 'Open Student Activities', href: firstLesson + 'lab.html' }]
-        }),
-        frame('Replay or take a new challenge', 'think', ['Logic Lab: match the lamps with the right gate.', 'Computer Tycoon: run jobs and keep your racks cool.'], {
-          timerSeconds: 300,
-          resourceLinks: [{ label: 'Play Logic Lab', href: firstLesson + 'lab.html#logic' }, { label: 'Play Computer Tycoon', href: firstLesson + 'lab.html#tycoon' }]
-        })
-      ]),
-    stage('exit', 'Check and close', 36, 40,
-      'Ask for a spoken explanation before revealing the model answer. Listen for the link between many tubes, energy use, heat and reliability. Give students a minute to explain how a vacuum tube acts as a switch, then follow the room’s sign-out routine.',
-      [
-        frame('Why did ENIAC need cooling?', 'think', [], {
-          type: 'question',
-          options: [
-            { id: 'A', label: 'Thousands of vacuum tubes gave off heat.' },
-            { id: 'B', label: 'Cooling helped the computer display colours.' },
-            { id: 'C', label: 'All its parts fit on one chip.' }
-          ],
-          answer: 'A',
-          explanation: 'Thousands of vacuum tubes used electricity and gave off heat. Cooling and spare tubes helped keep early computers running.'
-        }),
-        frame('Explain one thing a vacuum tube does', 'share', ['“A vacuum tube can __________. ENIAC needed cooling because __________.”'], { final: true })
-      ])
-  ]
-};
-
-const laterGenerations = [
+const generations = [
   {
-    generation: 2, slug: 'transistors', title: 'Transistors',
-    goal: 'Explain why replacing vacuum tubes with transistors could reduce size, power use and heat.',
-    hook: 'Same job, different switch',
-    warmup: ['Recall one problem with vacuum tubes.', 'Look at the transistor and predict which problem it could help solve.'],
-    teachTitle: 'What changed inside the cabinets?',
-    teach: ['A transistor can switch current, like a vacuum tube.', 'For comparable work it can use less power and give off less heat.', 'A whole computer still needs many parts and connections.'],
-    teachingNotes: 'Project the illustrated cabinets and transistor. Compare one tube with one transistor for the same switching job. Ask which qualities change and which job stays the same. A smaller switch alone did not turn a whole cabinet computer into a desktop machine.',
-    demoTitle: 'Build the first comparison row',
-    demo: ['Open a document and make two columns: Vacuum tube and Transistor.', 'Add a row called “Heat” and compare the two switches.'],
-    labTitle: 'Make a switch comparison',
-    lab: ['Add rows for size and power use.', 'Write one design decision: “I would choose a transistor because…”', 'Save your comparison and check it with a partner.'],
-    labNotes: 'Allow ten minutes to finish the comparison and five to explain a design decision to a partner. Look for relative comparisons for similar work, rather than exact measurements.',
-    check: 'Why might a transistor computer need less cooling?',
-    options: ['Its switches can give off less heat.', 'Its CPU is always on one chip.', 'It has no wires or other components.'],
-    correct: 'A',
-    answer: 'Transistors could give off less heat than tubes doing comparable switching work. The rest of the computer still needed power and space.'
+    id: 'ict-7b-computer-history', title: 'Vacuum Tubes', project: 'Tube Switch',
+    goal: 'Model a vacuum tube as a switch with two states.',
+    hook: 'How does a tube turn a signal on?',
+    observe: ['Find the glowing heater. Predict what the computer loses if a tube fails.'],
+    pictures: [
+      ['A glass vacuum tube on a test stand', 'The heater helps release electrons from the cathode.'],
+      ['A dark lamp beside a bright lamp', 'Two states can represent 0 and 1.']
+    ],
+    teach: ['A heated cathode releases electrons.', 'The grid can block or allow current.', 'Many tubes meant more heat, electricity and maintenance.'],
+    notes: 'Explain that a vacuum tube controls current. Use the lamps as an analogy for a digital signal, then relate ENIAC’s many tubes to power and cooling.',
+    setup: ['Start a new project. Keep the cat as the signal indicator.', 'Find Events and Looks.'],
+    demo: ['When [0] key pressed → set [ghost] effect to 60 → say [OFF · 0].', 'When [1] key pressed → clear graphic effects → say [ON · 1].'],
+    test: ['Press 0, 1, 1, 0. Does the indicator show the right bit each time?', 'Add a green-flag script that always starts at 0.'],
+    demoNotes: 'Demonstrate changing the dropdown to the ghost effect. Model one key stack, then have students copy it and change it for the other key. The cat represents the output indicator.',
+    question: 'Why did a room full of vacuum tubes need cooling?',
+    options: ['Thousands of tubes gave off heat.', 'Each tube was an entire CPU.', 'Cooling gave the tubes a colour display.'],
+    answer: 'A', explanation: 'Vacuum tubes used electricity and released heat. Cooling helped prevent overheating.'
   },
   {
-    generation: 3, slug: 'integrated-circuits', title: 'Integrated Circuits',
-    goal: 'Explain how an integrated circuit combines components and their connections on a chip.',
-    hook: 'Can you shrink a whole circuit?',
-    warmup: ['Look at the individual components.', 'Point out what would have to connect them.'],
-    teachTitle: 'Move the circuit onto the chip',
-    teach: ['Separate parts need connections between them.', 'An integrated circuit builds components and their connections together.', 'Different chips can do different jobs.'],
-    teachingNotes: 'Use the illustrated workbench and magnified chip die. Sketch four components connected by lines, then sketch a compact chip model. Explain that the second sketch represents components fabricated together, not a box full of separate packages.',
-    demoTitle: 'Draw four connected parts',
-    demo: ['Open a drawing or presentation app.', 'Draw four boxes and join them with lines. Label it “Separate components”.'],
-    labTitle: 'Redesign your circuit as a chip',
-    lab: ['Duplicate your drawing. Move the parts closer and draw a chip outline.', 'Keep the same connections. Label the two drawings.', 'Write one sentence about what integration changes.'],
-    labNotes: 'Spend ten minutes on the two drawings and five on comparison. Ask students to point to the same connection in both drawings. The model represents layout and integration, not a fabrication process.',
-    check: 'What is integrated in an integrated circuit?',
-    options: ['The screen and the keyboard.', 'Components and their connections.', 'The whole computer and its power cable.'],
-    correct: 'B',
-    answer: 'The chip integrates circuit components and their connections on a small piece of semiconductor material.'
+    id: 'ict-7b-history-transistors', title: 'Transistors', project: 'Cooler Switch',
+    goal: 'Compare two switches that do the same job with different heat costs.',
+    hook: 'Same job, smaller switch',
+    observe: ['Compare the glass tube with the small transistor.', 'Which would you choose for a crowded cabinet?'],
+    pictures: [
+      ['A large glass tube next to a small metal transistor', 'Compare the size of the two switch packages.'],
+      ['A transistor wired into a small test circuit', 'A transistor can control current in a circuit.']
+    ],
+    teach: ['A transistor can act as an electronic switch.', 'For similar work, it can use less power and release less heat.', 'The whole computer still needs other parts.'],
+    notes: 'Use the images to compare the same switching job. The heat values in the Scratch task are classroom model units.',
+    setup: ['In Variables, make Heat.', 'Add: when green flag clicked → set Heat to 0.'],
+    demo: ['When [t] key pressed → change Heat by 3 → say [Tube].', 'When [s] key pressed → change Heat by 1 → say [Transistor].'],
+    test: ['Reset. Press T five times. Record the heat.', 'Reset. Press S five times. Compare the result.'],
+    demoNotes: 'Show the Heat monitor on the stage. Students should compare the same number of jobs. Expected readings: 15 and 5.',
+    question: 'Why might a transistor computer need less cooling?',
+    options: ['It uses no electricity.', 'Its switches can give off less heat.', 'It needs no other parts.'],
+    answer: 'B', explanation: 'Transistors can give off less heat for similar switching work.'
   },
   {
-    generation: 4, slug: 'microprocessors', title: 'Microprocessors',
-    goal: 'Identify the CPU on a chip and trace input, processing, memory and output.',
-    hook: 'What is inside the desktop?',
-    warmup: ['Name a part you can see from the outside.', 'Name a part you would find inside.'],
-    teachTitle: 'A CPU on one chip',
-    teach: ['The CPU follows instructions.', 'A microprocessor puts the CPU on a single chip.', 'A complete computer also needs memory, input and output.'],
-    teachingNotes: 'Show the early desktop and microprocessor images. Introduce the Intel 4004 as an early example, released in 1971. Trace a calculation from the keyboard to processing and display, and show that memory can hold working data.',
-    demoTitle: 'Trace 8 + 4',
-    demo: ['Type 8 + 4 into a calculator app.', 'Name the input, the part that calculates, and the output.'],
-    labTitle: 'Make a flow diagram',
-    lab: ['Choose a calculation and run it in a calculator app.', 'Draw arrows between Input, CPU and Output. Add Working memory.', 'Swap diagrams and explain one arrow to a partner.'],
-    labNotes: 'Allow ten minutes for the demonstration on student devices and the flow diagram, and five minutes for a partner check. Accept input through an on-screen keyboard. Ask which parts are needed beyond the CPU.',
-    check: 'What does a microprocessor put on one chip?',
-    options: ['The keyboard and display.', 'Every part in the computer.', 'The central processing unit.'],
-    correct: 'C',
-    answer: 'A microprocessor is a CPU on a chip. Memory, input and output are still needed for a functional computer.'
+    id: 'ict-7b-history-integrated-circuits', title: 'Integrated Circuits', project: 'Pack a Chip',
+    goal: 'Show how multiple connected parts can be arranged on one chip.',
+    hook: 'Can you fit the whole circuit on a chip?',
+    observe: ['Find the separate components and their wires.', 'Find traces on the chip in the next picture.'],
+    pictures: [
+      ['Separate electronic components joined by wires', 'Individual parts still have to be connected.'],
+      ['Magnified integrated circuit die with patterned traces', 'Components and connections are built together.']
+    ],
+    teach: ['Components and connections form a circuit.', 'An integrated circuit builds them together on a chip.', 'A chip can perform one job inside a bigger computer.'],
+    notes: 'Describe the animation as a model. Real integrated circuits are manufactured together rather than assembled by moving packaged parts onto a chip.',
+    setup: ['Paint a backdrop with a chip outline in the centre.', 'Keep the cat as one component. Duplicate it twice after coding the first one.'],
+    demo: ['Green flag → go to x: -190 y: 100.', 'When [space] key pressed → glide 1 second to x: -60 y: 0.'],
+    test: ['Change the duplicates’ starting positions and destinations. Land all three inside the outline.', 'Draw connections between the destination spots on your backdrop.', 'Click the flag, then press Space.'],
+    demoNotes: 'Draw a wide chip outline. Suggested start positions for the duplicates are x: 0 y: 130 and x: 190 y: 100, with destinations x: 0 and 60, both y: 0. Scale the sprites down if they overlap.',
+    question: 'What is integrated on an integrated circuit?',
+    options: ['The display and the keyboard.', 'The case and the power cable.', 'Components and their connections.'],
+    answer: 'C', explanation: 'Circuit components and their connections can be manufactured together on one small chip.'
   },
   {
-    generation: 5, slug: 'ai', title: 'Artificial Intelligence',
-    goal: 'Explain how training examples can affect a prediction and compare all five generations.',
-    hook: 'Why did the computer get it wrong?',
-    warmup: ['Think of a time a computer misheard or misidentified something.', 'Suggest what might have made the example difficult.'],
-    teachTitle: 'Learn a pattern from examples',
-    teach: ['Some AI systems learn patterns from training examples.', 'A system can pick up a shortcut that works on its examples.', 'AI still runs on computers built with modern chips.'],
-    teachingNotes: 'Show the speech recognition and shapes illustrations. Tell students that the fifth generation is a classroom way of highlighting AI capabilities. Model a shortcut that mistakes colour for shape. The lab is a model of this idea and uses no AI service or personal data.',
-    demoTitle: 'Predict the red square',
-    demo: ['Training examples: red circles and blue squares.', 'If the system checks colour alone, what will it call a red square?'],
-    labTitle: 'Catch the shortcut',
-    lab: ['In a document, list one red square and one blue circle as new examples.', 'Type what the colour rule predicts for each, then write the correct shape.', 'Put all five generations in order. Pick one advance and explain its impact.'],
-    labNotes: 'Allow eight minutes for the two predictions and seven for the timeline. Ask partners to compare which advance they chose and what evidence they used. No online AI account is needed.',
-    check: 'What training examples expose the colour shortcut?',
-    options: ['More red circles and blue squares.', 'Red squares and blue circles.', 'More examples with the shapes covered.'],
-    correct: 'B',
-    answer: 'Red squares and blue circles break the colour pattern. They help show why a model must pay attention to shape for this task.'
+    id: 'ict-7b-history-microprocessors', title: 'Microprocessors', project: 'Make a Tiny Calculator',
+    goal: 'Trace input, memory, processing and output through a simple program.',
+    hook: 'What does the chip do?',
+    observe: ['Look at the chip and the desktop.', 'Name one job the CPU does and one job another part does.'],
+    pictures: [
+      ['Ceramic microprocessor package with metal pins', 'A microprocessor puts the CPU on a chip.'],
+      ['Early desktop computer with a keyboard and monitor', 'A desktop system still needs input, memory and output.']
+    ],
+    teach: ['The CPU follows instructions.', 'A microprocessor puts the CPU on one chip.', 'Variables can hold working values in our model.'],
+    notes: 'The Intel 4004, introduced in 1971, is an early example. Highlight keyboard input, storing values, computing an answer and displaying output.',
+    setup: ['In Variables, make First and Second.', 'Find Ask and wait in Sensing, and the plus block in Operators.'],
+    demo: ['Green flag → ask [First number?] and wait → set First to (answer).', 'Ask [Second number?] and wait → set Second to (answer).'],
+    test: ['Add say ((First) + (Second)) for 2 seconds.', 'Run 8 and 4. Then try 0 and 7.', 'Point out input, memory, processing and output.'],
+    demoNotes: 'Put the round answer reporter into the set block. Each Ask overwrites the Sensing answer, so store First before asking again. The tests should return 12 and 7.',
+    question: 'Which part does a microprocessor contain?',
+    options: ['The central processing unit.', 'The screen and keyboard.', 'Every component in the computer.'],
+    answer: 'A', explanation: 'A microprocessor is a CPU on one chip. A complete computer still needs other components.'
+  },
+  {
+    id: 'ict-7b-history-ai', title: 'Artificial Intelligence', project: 'Trick the Classifier',
+    goal: 'Test a shortcut and explain why varied training examples matter.',
+    hook: 'What if colour gives the wrong clue?',
+    observe: ['Notice the red circles and blue squares.', 'Predict how a colour-only rule will label the red square.'],
+    pictures: [
+      ['Training cards with red circles and blue squares', 'Every circle in this example set is red.'],
+      ['A red square held in front of shape examples', 'A red square breaks the colour shortcut.']
+    ],
+    teach: ['Some AI systems learn patterns from examples.', 'A model can rely on the wrong clue.', 'The fifth generation highlights AI capabilities.'],
+    notes: 'Scratch models a shortcut here with an explicit rule. It does not train a machine-learning model. Discuss which added examples would show why colour is insufficient.',
+    setup: ['Keep the cat as your classifier.', 'Under Sensing, find Ask and wait and the Answer reporter.'],
+    demo: ['Green flag → ask [Card colour: red or blue?] and wait.', 'If <(answer) = [red]> → say [circle]; else → say [square].'],
+    test: ['Run it using a red square, then a blue circle. Which guesses fail?', 'Change the question to “Does it have corners? yes or no”.', 'Change the rule: yes → square; otherwise → circle. Test again.'],
+    demoNotes: 'Use only circles and squares in this activity. Make sure students type the matching lowercase prompt responses. Have pairs explain why the revised rule works on these four examples and suggest one case it still cannot handle.',
+    question: 'Which new examples expose the colour shortcut?',
+    options: ['More red circles.', 'Red squares and blue circles.', 'More blue squares.'],
+    answer: 'B', explanation: 'Red squares and blue circles show that colour and shape can vary independently.'
   }
 ];
 
-export const ictHistoryLessons = [
-  ictHistoryLesson,
-  ...laterGenerations.map(item => ({
-    id: 'ict-7b-history-' + item.slug,
-    title: `History of Computers ${item.generation} · ${item.title}`,
-    eyebrow: `7B · ICT · Q2 · Lesson ${item.generation} of 5`,
+export const ictHistoryLessons = generations.map((item, index) => {
+  const number = index + 1;
+  const [observeImage, teachImage] = item.pictures;
+  return {
+    id: item.id,
+    title: `History of Computers ${number} · ${item.title}`,
+    eyebrow: `7B · ICT · Q2 · Lesson ${number} of 5`,
     durationMinutes: 40,
+    contentRevision: 1,
     classroomOnly: true,
-    catalog: { subjectId: 'ict', grades: [7], classes: ['7b'], quarter: 'Q2', unit: 'Computer history', order: item.generation },
+    catalog: { subjectId: 'ict', grades: [7], classes: ['7b'], quarter: 'Q2', unit: 'Computer history', order: number },
     openingScript: item.goal,
     stages: [
-      stage('starter', 'Observe and predict', 0, 5, 'Project the Smart Board page. Give students quiet thinking time, then ask partners to share one observation or prediction.', [
-        frame(item.hook, 'pair', item.warmup, {
-          resourceLinks: [{ label: 'Open the illustrated Smart Board lesson', href: `${ict}q2/7b/lesson-${item.generation}/board.html` }]
-        })
+      stage('starter', 'Look and predict', 0, 5, 'Project the illustration. Give students quiet thinking time, then ask pairs to share a prediction.', [
+        frame(item.hook, 'pair', item.observe, picture(`${number}-a`, ...observeImage))
       ]),
-      stage('teach', 'Explain the technology', 5, 15, item.teachingNotes, [
-        frame(item.teachTitle, 'listen', item.teach)
+      stage('teach', 'Explain the technology', 5, 13, item.notes, [
+        frame(item.title, 'listen', item.teach, picture(`${number}-b`, ...teachImage))
       ]),
-      stage('demo', 'Model the computer task', 15, 21, 'Show the first step on the projector. Ask a student to explain what to do next before sending the class to their computers.', [
-        frame(item.demoTitle, 'listen', item.demo)
+      stage('demo', 'Build together in Scratch', 13, 22, item.demoNotes, [
+        frame(`Open Scratch · ${item.project}`, 'listen', item.setup, { resourceLinks: [editorLink] }),
+        frame('Snap these blocks together', 'listen', item.demo)
       ]),
-      stage('lab', 'Complete the computer task', 21, 36, item.labNotes, [
-        frame(item.labTitle, 'think', item.lab, { timerSeconds: 900 })
+      stage('lab', 'Build and test', 22, 36, 'Give students ten minutes to build and test, and four minutes to show a partner and save. Partners can share one computer and take turns controlling the project.', [
+        frame(item.project, 'think', item.test, { timerSeconds: 600, resourceLinks: [editorLink] }),
+        frame('Show your project to a partner', 'pair', ['Run one test and explain what happened.', save])
       ]),
-      stage('exit', 'Check and close', 36, 40, 'Ask for a reason before revealing the model answer. Invite a student to explain one thing that changed in this generation.', [
-        frame(item.check, 'think', [], {
+      stage('exit', 'Check and close', 36, 40, 'Ask for a reason before revealing the answer, then connect one Scratch action to the generation’s technology.', [
+        frame(item.question, 'think', [], {
           type: 'question',
-          options: item.options.map((label, index) => ({ id: 'ABC'[index], label })),
-          answer: item.correct,
-          explanation: item.answer
+          options: item.options.map((label, i) => ({ id: 'ABC'[i], label })),
+          answer: item.answer,
+          explanation: item.explanation
         }),
-        frame('Explain the change in one sentence', 'share', ['“This generation introduced __________. That mattered because __________.”'], { final: true })
+        frame('Connect your project to computer history', 'share', ['“I built __________. It helped me understand __________.”'], { final: true })
       ])
     ]
-  }))
-];
+  };
+});
 
