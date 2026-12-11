@@ -1,0 +1,7 @@
+[
+  {"slug":"7a-geography","group":"7A","subject":"geo","title":"7A Geography","topics":["world","kit","enquiry","gorge"]},
+  {"slug":"7a-global-perspectives","group":"7A","subject":"gp","title":"7A Global Perspectives","topics":["river","travel"]},
+  {"slug":"7b-geography","group":"7B","subject":"geo","title":"7B Geography","topics":["world","kit","enquiry","gorge"]},
+  {"slug":"7b-global-perspectives","group":"7B","subject":"gp","title":"7B Global Perspectives","topics":["traffic","shopping","buses"]},
+  {"slug":"8-global-perspectives","group":"8","subject":"gp","title":"Grade 8 Global Perspectives","topics":["internet","air"]}
+]
