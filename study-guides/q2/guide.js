@@ -1,5 +1,6 @@
 import { diagram } from './diagrams.js';
 import { languages, strings } from './strings.js';
+import { createLab, labLabels } from './labs.js';
 
 const root = new URL('./', import.meta.url);
 const app = document.querySelector('#app');
@@ -23,6 +24,8 @@ try { answers = new Set(JSON.parse(get(progressKey) || '[]')); } catch { answers
 let lastTopic = get(`${progressKey}-topic`);
 let t;
 let content;
+let extraContent;
+const labStates = new Map();
 let progressText;
 let progressMeter;
 
@@ -176,6 +179,10 @@ function check(id, items) {
 
 function topicPanel() {
   const [name, pages, items, [prompt, model]] = content[topic];
+  const extra = extraContent[topic];
+  const [deepTitle, explanation, example, deepPrompt, deepModel] = extra.lesson;
+  const labText = labLabels(lang);
+  if (!labStates.has(topic)) labStates.set(topic, [0, 0]);
   const index = guide.topics.indexOf(topic);
   const prev = guide.topics[index - 1];
   const next = guide.topics[index + 1];
@@ -186,7 +193,25 @@ function topicPanel() {
   ]);
   return el('article', { id: 'topic-panel', 'aria-labelledby': 'topic-title' }, [
     el('h2', { id: 'topic-title', tabindex: '-1' }, [name]),
-    explore(topic, pages), check(topic, items),
+    button(labText.open, { class: 'simulation-jump' }, () => {
+      const target = document.querySelector('#simulation');
+      target.querySelector('h3').focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
+    }),
+    explore(topic, pages),
+    el('section', { class: 'panel deepen', 'aria-labelledby': 'deepen-title' }, [
+      el('p', { class: 'panel-title' }, [labText.read]),
+      el('h3', { id: 'deepen-title' }, [deepTitle]),
+      el('p', {}, [explanation]), el('p', {}, [example]),
+      el('div', { class: 'deepen-exercise' }, [
+        el('p', {}, [deepPrompt]),
+        el('details', { class: 'deep-answer' }, [
+          el('summary', {}, [labText.model]), el('p', {}, [deepModel]),
+        ]),
+      ]),
+    ]),
+    createLab({ id: topic, copy: extra.lab, lang, state: labStates.get(topic), el, button }),
+    check(topic, items),
     el('section', { class: 'panel application', 'aria-labelledby': 'apply-title' }, [
       el('h3', { class: 'panel-title', id: 'apply-title' }, [t.apply]), el('p', {}, [prompt]),
       el('details', {}, [el('summary', {}, [t.model]), el('p', {}, [model])]),
@@ -237,7 +262,11 @@ function indexPage() {
 
 async function render() {
   t = strings[lang];
-  content = (await import(`./content/${lang}.js`)).default;
+  const [original, expanded] = await Promise.all([
+    import(`./content/${lang}.js`), guide ? import(`./content/extra-${lang}.js`) : null,
+  ]);
+  content = original.default;
+  extraContent = expanded?.default;
   document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
   document.title = `${guide ? title(guide) + ' | ' : ''}${t.quarter} ${t.guides} | Learn`;
   app.replaceChildren(topbar(), guide ? guidePage() : indexPage());

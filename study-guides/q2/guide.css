@@ -87,6 +87,51 @@ legend { font-weight: 700; padding: 0; margin-bottom: .45rem; line-height: 1.4; 
 .application details p { padding-bottom: .45rem; }
 .sources { margin: 0; padding-inline-start: 1.3rem; }
 .sources a { text-underline-offset: 3px; }
+.simulation-jump {
+  display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 .75rem;
+  padding: .45rem .8rem; color: var(--teal); background: #e1f3ea; border: 1px solid #bddccd;
+  border-radius: 9px; font-weight: 700;
+}
+.deepen h3, .simulation h3 { font-size: clamp(1.18rem, 3.7vw, 1.6rem); line-height: 1.25; }
+.deepen h3 + p, .deepen p + p, .simulation-intro { margin-top: .55rem; }
+.deepen-exercise { margin-top: .9rem; border-radius: 12px; background: #eff7f3; padding: .75rem .85rem; }
+.deepen-exercise > p { font-weight: 650; }
+.deepen-exercise summary { padding: .45rem 0 .2rem; min-height: 44px; cursor: pointer; color: var(--teal); }
+.simulation {
+  scroll-margin-top: 84px; border-color: #b0d6c6; background: linear-gradient(145deg, #f8fcf9, #e9f5ee);
+}
+.lab-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: 1rem; }
+.lab-setting { border: 1px solid #c6ded2; border-radius: 12px; padding: .4rem .65rem .65rem; margin: 0; }
+.lab-setting legend { max-width: 100%; padding-inline: .28rem; }
+.lab-options { display: grid; gap: .35rem; }
+.lab-options button, .lab-actions button:not(.primary) {
+  min-height: 44px; border: 1px solid #accac1; border-radius: 8px; background: #fff;
+  color: var(--ink); padding: .45rem .6rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere;
+}
+.lab-options button { text-align: start; }
+.lab-options button[aria-pressed="true"] { color: #fff; background: #236455; border-color: #236455; }
+.lab-results {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem;
+  margin: .9rem 0 .45rem; font-variant-numeric: tabular-nums;
+}
+.lab-results > div { border-radius: 10px; padding: .6rem .72rem; background: #d7eee4; border-top: 4px solid #33856c; }
+.lab-results > div:nth-child(2) { background: #f7ebd9; border-color: #b47736; }
+.lab-results dt { font-weight: 650; font-size: .9rem; line-height: 1.3; }
+.lab-results dd { margin: .25rem 0 0; font-size: 1.65rem; font-weight: 780; line-height: 1.1; }
+.lab-display { border-radius: 12px; padding: .35rem .6rem; background: #f9fdfa; }
+.lab-graphic { display: block; width: min(100%, 450px); height: auto; margin: auto; }
+.lab-track { fill: #e1eee8; }
+.lab-fill { fill: #a3d8c1; }
+.lab-row-1 .lab-fill { fill: #f0d4ad; }
+.lab-mark { fill: #b3c5bf; }
+.lab-mark.on { fill: #236455; animation: lab-mark-in .42s ease-out; }
+.lab-row-1 .lab-mark.on { fill: #864612; }
+.lab-challenge { border-top: 1px solid #bfd9ce; padding-top: .8rem; margin-top: .9rem; }
+.lab-challenge > p:first-child { font-weight: 700; }
+.lab-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .55rem; }
+.lab-feedback:not(:empty) { margin-top: .55rem; padding: .6rem .75rem; border-radius: 8px; background: #f9ecd7; }
+.lab-feedback[data-complete="true"]:not(:empty) { background: #d2efda; }
+.lab-setting + .lab-setting { padding-top: .4rem; border-top: 1px solid #c6ded2; margin-top: 0; }
 .pager { display: flex; justify-content: space-between; align-items: stretch; gap: .5rem; }
 .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); gap: 1rem; margin: 1rem 0; }
 .guide-card { padding: .75rem; background: white; border: 1px solid var(--line); border-radius: 17px; text-decoration: none; color: var(--ink); }
@@ -120,6 +165,7 @@ legend { font-weight: 700; padding: 0; margin-bottom: .45rem; line-height: 1.4; 
 @media (max-width: 380px) {
   .step-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .step-controls button:last-child { grid-column: 1 / -1; }
+  .lab-controls { grid-template-columns: minmax(0, 1fr); }
 }
 .float { animation: float 3.6s ease-in-out 2 alternate; }
 .rise { animation: rise 2.7s ease-in-out 2 alternate; }
@@ -137,6 +183,7 @@ legend { font-weight: 700; padding: 0; margin-bottom: .45rem; line-height: 1.4; 
 @keyframes dash { from { stroke-dashoffset: 80; } }
 @keyframes needle { from { transform: rotate(-125deg); } }
 @keyframes bar { from { transform: scaleY(.04); } }
+@keyframes lab-mark-in { from { opacity: .22; } }
 @media (prefers-reduced-motion: reduce) {
-  .motion, .dash, .bar, .needle { animation: none; }
+  .motion, .dash, .bar, .needle, .lab-mark.on { animation: none; }
 }
