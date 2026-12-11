@@ -88,7 +88,7 @@ legend { font-weight: 700; padding: 0; margin-bottom: .45rem; line-height: 1.4; 
 .sources { margin: 0; padding-inline-start: 1.3rem; }
 .sources a { text-underline-offset: 3px; }
 .pager { display: flex; justify-content: space-between; align-items: stretch; gap: .5rem; }
-.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 1rem; margin: 1rem 0; }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); gap: 1rem; margin: 1rem 0; }
 .guide-card { padding: .75rem; background: white; border: 1px solid var(--line); border-radius: 17px; text-decoration: none; color: var(--ink); }
 .guide-card strong { display: block; margin: .55rem .2rem .15rem; font-size: 1.15rem; }
 .guide-card p { margin: 0 .2rem .3rem; color: var(--muted); font-size: .92rem; }
@@ -116,6 +116,10 @@ legend { font-weight: 700; padding: 0; margin-bottom: .45rem; line-height: 1.4; 
   .hero .diagram { max-width: 340px; }
   .step-body { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
   .progress { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+}
+@media (max-width: 380px) {
+  .step-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .step-controls button:last-child { grid-column: 1 / -1; }
 }
 .float { animation: float 3.6s ease-in-out 2 alternate; }
 .rise { animation: rise 2.7s ease-in-out 2 alternate; }
